@@ -8,6 +8,8 @@
 - 工程化 Host 校验测试初次使用 fetch 发送自定义 Host 返回200，检查后改用原生 node:http 显式发出 Host，403通过；这是测试传输问题，不通过放宽服务白名单来修复。
 - CI 已配置 Node22/24，远端尚未创建、未运行 CI，不把本机Node24测试称为矩阵认证。
 - 私有记录在 `.local/engineering/`；正式预览为 `tools/preview.mjs`，无需提交私有服务或截图。
+- 从本地首提交进行 `git clone --no-hardlinks`，在没有 node_modules 的克隆中执行 `npm ci --ignore-scripts`、`npm run check` 再次66/66；产物/图标/锁文件无差异、工作树干净。克隆中 `PORT=18733 npm run preview` 的页面、4核心模块、2宿主模块、2离线产物均HTTP200，验证完关闭测试服务。主预览18732保留。
+- 名称核查：npm registry 对 `dock-orb` 返回404；认证GitHub API对预定 `antnesswcm/dock-orb` 返回404。说明当时未找到该包/目标仓库，不构成全网唯一或商标保证；远端未创建。
 
 
 ## 0.3.0 图标、反馈与离线构建（2026-11-25）
