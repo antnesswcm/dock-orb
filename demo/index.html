@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>DockOrb · 通用贴边悬浮球</title>
+  <style>
+    body {
+      margin: 0;
+      font: 15px/1.7 system-ui;
+      background: #f4f5f8;
+      color: #243044;
+    }
+    main {
+      max-width: 900px;
+      padding: 30px;
+      margin: auto;
+    }
+    section {
+      padding: 22px;
+      background: white;
+      border-radius: 14px;
+      margin: 20px 0;
+    }
+    .long {
+      height: 1500px;
+      background: linear-gradient(#edf3fc, #e9e0f2);
+    }
+    button,
+    select {
+      font: inherit;
+      padding: 7px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    code {
+      background: #eef1f6;
+      padding: 2px 4px;
+    }
+    .state {
+      font: 13px/1.8 monospace;
+      overflow-wrap: anywhere;
+      padding: 12px;
+      background: #edf3fc;
+      border-radius: 8px;
+    }
+    html.dark {
+      color-scheme: dark;
+    }
+    html.dark body {
+      background: #171b24;
+      color: #e9edf6;
+    }
+    html.dark section {
+      background: #262d39;
+    }
+    html.dark .state {
+      background: #202632;
+    }
+    #immersive-translate-popup {
+      display: none !important;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 18px;
+      }
+      section {
+        padding: 16px;
+      }
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    td,
+    th {
+      text-align: left;
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+  </style>
+  <main>
+    <h1>DockOrb · 通用贴边悬浮球</h1>
+    <p>
+      同一外观，明确的输入语义。组件只负责入口、更多区域、拖动与面板容器；下面两颗工具和设置卡由宿主应用配置。
+    </p>
+    <section>
+      <h2>试边缘的小球</h2>
+      <table>
+        <tr>
+          <th>输入</th>
+          <th>默认结果</th>
+        </tr>
+        <tr>
+          <td>鼠标持续悬停</td>
+          <td>500ms 后展开更多：竖排工具 + 小关闭入口。</td>
+        </tr>
+        <tr>
+          <td>鼠标点击主球</td>
+          <td>执行主动作；获得焦点不会额外展开更多。悬停原因可以独立存在。</td>
+        </tr>
+        <tr>
+          <td>键盘 Tab / Enter / ↓ / Escape</td>
+          <td>焦点 / 主动作 / 展开更多 / 关闭面板或收起。</td>
+        </tr>
+        <tr>
+          <td>触屏短点</td>
+          <td>默认只展开更多，不同时执行主动作。</td>
+        </tr>
+        <tr>
+          <td>触屏“主动作”策略</td>
+          <td>短点执行主动作；长按展开更多，不执行主动作。</td>
+        </tr>
+        <tr>
+          <td>移动超过 6px</td>
+          <td>开始拖动，取消更多与待执行动作；释放保存位置。</td>
+        </tr>
+      </table>
+      <p>主动作次数：<output id="count">0</output></p>
+      <p id="event-log"></p>
+      <div id="state" class="state">正在加载…</div>
+    </section>
+    <section>
+      <h2>通用接口，不是固定两颗业务工具</h2>
+      <p>
+        <label
+          >触屏策略
+          <select id="touch-policy">
+            <option value="expand">点击展开更多</option>
+            <option value="action">点击主动作 / 长按更多</option>
+          </select></label
+        >　<label
+          >宿主工具集
+          <select id="action-set">
+            <option value="two">控制面板 + 设置</option>
+            <option value="one">仅信息工具</option>
+            <option value="none">没有辅助工具</option>
+          </select></label
+        >
+      </p>
+      <p>
+        小关闭入口发出关闭请求，当前示例交给宿主确认。它不同于“收起更多”，也不同于面板里的关闭按钮。
+      </p>
+      <button id="restore">恢复隐藏的悬浮球</button> <button id="reset">重置组件</button>
+    </section>
+    <section>
+      <h2>统一图标与可选动作反馈</h2>
+      <p>辅助入口统一为 Lucide SVG；主球仍可使用自己的 logo。反馈不会展开更多，也不会保存位置。</p>
+      <p>
+        <label
+          >反馈方式
+          <select id="feedback-mode">
+            <option value="explicit">宿主显式报告（默认）</option>
+            <option value="automatic">按 Promise 完成自动报告</option>
+            <option value="off">关闭反馈</option>
+          </select></label
+        >
+        <label
+          >示例结果
+          <select id="feedback-result">
+            <option value="success">完成</option>
+            <option value="error">失败</option>
+          </select></label
+        >
+      </p>
+      <p>
+        点击主球后示例等待约 900ms。自动反馈仅表示 Promise fulfilled /
+        rejected，不代表框架知道业务结果。
+      </p>
+      <button id="feedback-success">绿色勾</button> <button id="feedback-error">错误反馈</button>
+      <button id="feedback-info">信息反馈</button>
+      <button id="feedback-race">竞态演示（新结果优先）</button>
+      <button id="feedback-clear">恢复主图标</button>
+      <p>
+        <a href="/dist/generic-orb.mjs">离线 ESM</a> · <a href="/dist/generic-orb.js">离线 IIFE</a>
+      </p>
+    </section>
+    <section>
+      <button id="page-theme">切换页面/组件深浅</button> <button id="rtl">切换 RTL</button>
+      <button id="scrollbar">显示/隐藏滚动条</button>
+      <p id="metrics"></p>
+      <p>位置由示例的本域 localStorage 适配器保存；框架不绑定跨域存储或实时同步。</p>
+    </section>
+    <section class="long">
+      <h2>长页面滚动测试</h2>
+      <p>
+        经典滚动条按 layout/visual viewport 避让，overlay 厚度可设
+        safeInset。参考扩展只在这张匿名预览页隐藏，未改扩展设置。
+      </p>
+    </section>
+  </main>
+  <script type="module" src="/demo/app.mjs"></script>
+</html>

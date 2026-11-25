@@ -1,0 +1,46 @@
+{
+  "name": "dock-orb",
+  "displayName": "DockOrb · 贴边悬浮球",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Framework-independent docking orb with configurable actions, accessible feedback and offline ESM/IIFE builds",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/antnesswcm/dock-orb.git"
+  },
+  "keywords": [
+    "dock-orb",
+    "floating-button",
+    "web-component",
+    "userscript",
+    "webview"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./dist/generic-orb.mjs",
+    "./iife": "./dist/generic-orb.js"
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/geometry.test.mjs tests/interaction.test.mjs tests/icons.test.mjs tests/feedback.test.mjs tests/build.test.mjs tests/engineering.test.mjs",
+    "check": "npm run format:check && npm run icons:check && npm run build && node tools/check.mjs && npm test",
+    "preview": "node tools/preview.mjs",
+    "icons:check": "node tools/vendor-icons.mjs --check",
+    "icons:write": "node tools/vendor-icons.mjs --write",
+    "format": "prettier --write src demo tests tools package.json .prettierrc.json",
+    "format:check": "prettier --check src demo tests tools package.json .prettierrc.json"
+  },
+  "devDependencies": {
+    "prettier": "3.9.10"
+  }
+}

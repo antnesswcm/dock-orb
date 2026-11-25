@@ -1,0 +1,76 @@
+{
+  "package": "lucide-static",
+  "version": "1.80.0",
+  "files": [
+    {
+      "name": "window",
+      "file": "app-window",
+      "url": "https://unpkg.com/lucide-static@1.80.0/icons/app-window.svg",
+      "sha256": "cf2af5983e5c7bce3faebb370967513a2384563735d850707ca7f36136db86e0"
+    },
+    {
+      "name": "settings",
+      "file": "settings",
+      "url": "https://unpkg.com/lucide-static@1.80.0/icons/settings.svg",
+      "sha256": "95bdedeeb3b43fd76303bbd45f59e9d831fbc8dbdb04e205e47efedc50f17d2c"
+    },
+    {
+      "name": "x",
+      "file": "x",
+      "url": "https://unpkg.com/lucide-static@1.80.0/icons/x.svg",
+      "sha256": "eff3445da2012ef4ea02af5750c6c3113da134fb7493a2eb1f738465735ef179"
+    },
+    {
+      "name": "ellipsis",
+      "file": "ellipsis",
+      "url": "https://unpkg.com/lucide-static@1.80.0/icons/ellipsis.svg",
+      "sha256": "cdcbab0cee665c28241b924d497c4d405237ef9c71d16dc699507d32e74fa91a"
+    },
+    {
+      "name": "check",
+      "file": "check",
+      "url": "https://unpkg.com/lucide-static@1.80.0/icons/check.svg",
+      "sha256": "ebecdd349b10a38b71359048d14b75e1301927664631c6b789b36af213052428"
+    },
+    {
+      "name": "circle-check",
+      "file": "circle-check",
+      "url": "https://unpkg.com/lucide-static@1.80.0/icons/circle-check.svg",
+      "sha256": "89a9d3bd143b710fe4fcef48f0a99dcf2de95421e7b8d3fc6c82afc97c8c19c4"
+    },
+    {
+      "name": "circle-x",
+      "file": "circle-x",
+      "url": "https://unpkg.com/lucide-static@1.80.0/icons/circle-x.svg",
+      "sha256": "0db65727a720ab17e478fb17c446d1f09cfa3b91e0293a2a7939318b8ace09db"
+    },
+    {
+      "name": "loader-circle",
+      "file": "loader-circle",
+      "url": "https://unpkg.com/lucide-static@1.80.0/icons/loader-circle.svg",
+      "sha256": "2a205722ee30b1e3b44e27eafe20a38aa285bd9660c71c683e702ab67d2c9918"
+    },
+    {
+      "name": "info",
+      "file": "info",
+      "url": "https://unpkg.com/lucide-static@1.80.0/icons/info.svg",
+      "sha256": "282a0f40f7bb7fbd02ac0dc789eb2611e6eceedd076907ac3a8dfa30f5084ef6"
+    },
+    {
+      "name": "triangle-alert",
+      "file": "triangle-alert",
+      "url": "https://unpkg.com/lucide-static@1.80.0/icons/triangle-alert.svg",
+      "sha256": "a7ffa8d992250463c015d92fa9320935fa7a3f9b94b9c51bc5639176264adea6"
+    },
+    {
+      "name": "panels-top-left",
+      "file": "panels-top-left",
+      "url": "https://unpkg.com/lucide-static@1.80.0/icons/panels-top-left.svg",
+      "sha256": "2e0ec97a17a0c7910a8b8af5856dec7737f475e1e67e533b39b5325841b26913"
+    }
+  ],
+  "license": {
+    "url": "https://unpkg.com/lucide-static@1.80.0/LICENSE",
+    "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+  }
+}

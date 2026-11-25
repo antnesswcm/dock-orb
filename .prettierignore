@@ -1,0 +1,6 @@
+/.local/
+/.del/
+/.worktrees/
+/node_modules/
+/dist/
+/vendor/

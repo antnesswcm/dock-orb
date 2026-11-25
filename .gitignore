@@ -1,0 +1,5 @@
+/.local/
+/.del/
+/.worktrees/
+/node_modules/
+*.log
