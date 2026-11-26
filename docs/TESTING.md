@@ -1,5 +1,16 @@
 # 验证记录
 
+## 固定定位预留槽裁剪修复（2026-11-26）
+
+- 同一 Tailscale Machines 页面：`scrollbar-gutter: stable`，根元素 `clientWidth=2036`，实际内容右边界2021；旧球外壳到2036、内圆到2028，超过内容裁剪边界。阴影容器释放 overflow 后仍被裁，故未采用扩大球体或固定减15px的补丁。
+- 新版由不可见、不可交互的 `position:fixed;inset:0` 探针测量固定定位包含块；与 visual viewport 取交集后转换成包含块局部坐标。探针尺寸变化由 ResizeObserver 重排，destroy 时随宿主及观察器清理。双侧预留槽的偏移不重复累计。
+- 最终 IIFE 在同一真实页面临时挂载：41×36外壳 right=2020.8，28px内圆 right=2012.8；参考扩展外壳同样 right=2020.8。人工查看截图确认粉色内圆完整。没有改变已安装油猴脚本、汉化仓库 vendor、账户或参考扩展配置。
+- 新增 [viewport fixture](<../tests/viewport-fixture.mjs>)，用独立原生 fixed 元素作为边界对照。无滚动条、稳定预留槽但无滚动条、经典滚动条、稳定槽带滚动条、双侧槽、RTL分别检查左右初始贴边、内圆完整、不写存储、销毁；额外检查槽变化无需 window resize 自动重排。桌面50/50，390×844及320×260各50/50；小视口是 Chromium 布局测试，不称真实手机认证。
+- 最终离线 IIFE：核心DOM51/51、反馈23/23、viewport50/50；源码viewport50/50。Node `npm run check` 66/66，ESM48033 bytes / IIFE48210 bytes，确定性与公共接口检查通过。
+- 原生鼠标在 Tailscale 拖左：主动作0、位置写入1次；随后普通点击主动作1次、写入仍1次、expanded=false。390×844双侧槽场景原生 CDP touch 记录 down/move/up 全部 pointerType=touch，吸左、写入1次、主动作0；左壳x=15.2与固定包含块左边界一致。
+- 首轮测试曾暴露双侧槽把屏幕原点重复加到 fixed offset 的问题，修正为局部坐标后全部通过。测试汇总一度误按数组读取对象结果，读取已完成结果后继续，未盲目重放动作。
+- 本轮保留原收缩裁剪与阴影样式，修复的是定位边界。未认证 transform 祖先、真实手机软键盘/捏合缩放、Safari/Firefox；不做全站保证。私有记录在 `.local/edge-20261126/`。
+
 ## DockOrb 仓库工程化（2026-11-25）
 
 - 固定 Prettier 3.9.10 + 锁文件，Node 24.19.0 本机 `npm run check` 66/66（原有62 + 4工程化）：格式、图标来源/许可哈希、离线生成一致性、构建、语法及精确预览路由均通过。

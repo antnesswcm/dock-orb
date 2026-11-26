@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 — 2026-11-26 · 固定定位边界修复
+
+- 修复 `scrollbar-gutter: stable` 无滚动条或双侧预留槽时，使用根元素 clientWidth 导致悬浮球进入内容裁剪区的问题。
+- 使用原生 fixed 包含块探针、visual viewport 交集及局部坐标；观察包含块尺寸变化，不写死滚动条宽度。
+- 新增真实浏览器左右贴边、双侧槽、RTL、动态槽及小视口回归；保留尺寸、交互与位置保存合同。
+
 ## Unreleased — DockOrb 仓库工程化
 
 - 名称统一为 DockOrb / dock-orb；保留 0.3.0、现有实例 API、GenericOrb 全局名与离线文件路径。

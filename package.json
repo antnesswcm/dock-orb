@@ -1,7 +1,7 @@
 {
   "name": "dock-orb",
   "displayName": "DockOrb · 贴边悬浮球",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "type": "module",
   "description": "Framework-independent docking orb with configurable actions, accessible feedback and offline ESM/IIFE builds",
